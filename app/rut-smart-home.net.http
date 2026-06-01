@@ -1,0 +1,66 @@
+@rut_smart_home_net_HostAddress = http://localhost:5211
+
+### 1) Корень API
+GET {{rut_smart_home_net_HostAddress}}/
+Accept: application/json
+
+###
+
+### 2) Список домов (после сидера — 3 записи)
+GET {{rut_smart_home_net_HostAddress}}/api/homes
+Accept: application/json
+
+###
+
+### 3) Список комнат
+GET {{rut_smart_home_net_HostAddress}}/api/rooms
+Accept: application/json
+
+###
+
+### 4) Датчики (Guid совпадают с database/SeededDemoIds.cs)
+GET {{rut_smart_home_net_HostAddress}}/api/devices/sensors
+Accept: application/json
+
+###
+
+### 5) Устройства (кондиционер ac / увлажнитель humidifier)
+GET {{rut_smart_home_net_HostAddress}}/api/devices/equipment
+Accept: application/json
+
+###
+
+### 6) Датчик температуры кухни по id (кэш последнего показания)
+GET {{rut_smart_home_net_HostAddress}}/api/devices/sensors/33333333-3333-3333-3333-333333333301
+Accept: application/json
+
+###
+
+### 7) Сводка по показаниям датчика кухни
+GET {{rut_smart_home_net_HostAddress}}/api/readings/sensors/33333333-3333-3333-3333-333333333301/summary
+Accept: application/json
+
+###
+
+### 8) Список показаний
+GET {{rut_smart_home_net_HostAddress}}/api/readings
+Accept: application/json
+
+###
+
+### 9) Новое показание температуры (>25 — включит ac в комнате или доме)
+POST {{rut_smart_home_net_HostAddress}}/api/readings
+Content-Type: application/json
+
+{
+  "sensorId": "33333333-3333-3333-3333-333333333301",
+  "value": 27
+}
+
+###
+
+### 10) Ошибка 404 — несуществующий дом
+GET {{rut_smart_home_net_HostAddress}}/api/homes/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
